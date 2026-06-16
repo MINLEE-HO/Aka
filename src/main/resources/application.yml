@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: aka
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/aka}
+    username: ${DB_USERNAME:aka}
+    password: ${DB_PASSWORD:aka}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+    org.hibernate.orm.jdbc.bind: warn
