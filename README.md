@@ -32,8 +32,41 @@ Actual LLM calls are intentionally not implemented yet. The server uses `AiClien
 ## Requirements
 
 - Java 17+
-- Gradle 8+ or a generated Gradle wrapper
-- PostgreSQL
+- `curl` and `unzip` for the no-install local run script
+- PostgreSQL for the default profile
+- Docker is optional if you want to run PostgreSQL through `docker compose`
+
+## Quick Local Run
+
+For a quick local smoke test without installing Gradle or PostgreSQL, use the H2-backed local profile:
+
+```bash
+./scripts/run-local.sh
+```
+
+The script downloads Gradle into `.gradle-local/` and starts Spring Boot with:
+
+```text
+--spring.profiles.active=local
+```
+
+Once running, the API is available at:
+
+```text
+http://localhost:8080
+```
+
+The local H2 console is available at:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Use this JDBC URL in the console:
+
+```text
+jdbc:h2:mem:aka
+```
 
 ## Database
 
@@ -61,16 +94,24 @@ export DB_USERNAME=aka
 export DB_PASSWORD=aka
 ```
 
+If Docker is installed, you can start PostgreSQL with:
+
+```bash
+docker compose up -d
+```
+
 ## Run
+
+With an installed Gradle:
 
 ```bash
 gradle bootRun
 ```
 
-If you generate a Gradle wrapper later:
+With the default PostgreSQL profile:
 
 ```bash
-./gradlew bootRun
+DB_URL=jdbc:postgresql://localhost:5432/aka DB_USERNAME=aka DB_PASSWORD=aka gradle bootRun
 ```
 
 ## API Examples
